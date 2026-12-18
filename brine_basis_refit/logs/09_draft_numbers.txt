@@ -1,0 +1,11 @@
+Brine MARE (bias) %, salt-free basis: Pub-P0 | Pub-P1 | SW-P1 | New-P1 (V1.1) | explicit Sechenov (V1.1 ks)
+CO2  n=109  17.0 ( +9.0) |  17.7 ( +6.3) |  18.8 (-15.9) |  16.8 (+10.6) |  16.9 ( +6.9)
+H2S  n=100  15.2 ( +1.2) |  10.3 ( -9.1) |  66.8 (-66.8) |  10.1 ( -2.5) |  12.4 ( -9.4)
+CH4  n= 32   5.9 ( -1.7) |   5.7 ( -2.4) |  14.8 (-13.3) |   6.5 ( -0.8) |   6.5 ( -0.4)
+N2   n= 45   7.1 ( -6.0) |   7.4 ( -6.5) |   5.0 ( -4.8) |   3.4 ( +0.9) |   3.3 ( +0.8)
+H2   n= 47   4.1 ( -0.3) |   3.9 ( -0.8) |    ---       |   5.8 ( -2.5) |   5.8 ( -2.9)
+He   n= 48  13.0 ( +3.4) |  12.8 ( +3.2) |    ---       |  12.8 ( +3.2) |  12.7 ( +3.0)
+
+Suleimenov 1994 H2S near 155 C (n=9): mean error % Pub-P1 -12.4, New-P1 +13.6 (stored basis: -9.7, +17.1)
+CO2 explicit Sechenov, stored: Duan & Sun 23.5%, Dubessy-0.011 17.3%
+CO2 explicit Sechenov, saltfree: Duan & Sun 22.8%, Dubessy-0.011 16.9%

@@ -1,0 +1,2 @@
+V1.1 check values: only N2 80 C 100 bar 2 m changes: kij_AQ -0.37047 -> -0.38193, x_gas 4.36180e-04 -> 4.62791e-04 (+6.10%)
+V2.1 check values: only N2 80 C 100 bar 2 m changes: kij_AQ -0.48995 -> -0.50330, x_gas 4.27790e-04 -> 4.53875e-04 (+6.10%)

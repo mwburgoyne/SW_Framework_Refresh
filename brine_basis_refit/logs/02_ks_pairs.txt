@@ -1,0 +1,26 @@
+Experimental ks (log10, kg/mol) from matched pairs vs model ks; T <= 200 C, published exclusions.
+MAE = mean |ks_data - ks_model|; bias = mean(ks_data - ks_model); robust optimum = median residual + offset.
+
+CO2  stored    n= 46  off -0.011: MAE 0.0204 bias -0.0174  off -0.016: MAE 0.0166 bias -0.0124  | median-optimal offset -0.0248  sources {'Yan 2011': np.int64(36), 'Ahmadi 2018': np.int64(9), 'Truche 2015': np.int64(1)}
+CO2  salt-free n= 46  off -0.011: MAE 0.0202 bias -0.0175  off -0.016: MAE 0.0165 bias -0.0125  | median-optimal offset -0.0248  sources {'Yan 2011': np.int64(36), 'Ahmadi 2018': np.int64(9), 'Truche 2015': np.int64(1)}
+
+H2S  stored    n= 29  off +0.019: MAE 0.0126 bias +0.0044  off +0.012: MAE 0.0155 bias +0.0114  off +0.010: MAE 0.0166 bias +0.0134  off +0.000: MAE 0.0236 bias +0.0234  | median-optimal offset +0.0242  sources {'Koschel 2013': np.int64(20), 'Suleimenov 1994': np.int64(9)}
+H2S  salt-free n= 29  off +0.019: MAE 0.0123 bias -0.0031  off +0.012: MAE 0.0125 bias +0.0039  off +0.010: MAE 0.0130 bias +0.0059  off +0.000: MAE 0.0179 bias +0.0159  | median-optimal offset +0.0166  sources {'Koschel 2013': np.int64(20), 'Suleimenov 1994': np.int64(9)}
+
+N2   stored    n= 39  off +0.020: MAE 0.0072 bias -0.0023  off +0.007: MAE 0.0109 bias +0.0107  off +0.000: MAE 0.0177 bias +0.0177  | median-optimal offset +0.0162  sources {"O'Sullivan 1970": np.int64(33), "O'Sullivan 1966": np.int64(6)}
+N2   salt-free n= 39  off +0.020: MAE 0.0116 bias -0.0100  off +0.007: MAE 0.0065 bias +0.0030  off +0.000: MAE 0.0103 bias +0.0100  | median-optimal offset +0.0085  sources {"O'Sullivan 1970": np.int64(33), "O'Sullivan 1966": np.int64(6)}
+
+CH4  stored    n= 32  off +0.000: MAE 0.0056 bias +0.0020  | median-optimal offset +0.0031  sources {"O'Sullivan 1970": np.int64(32)}
+CH4  salt-free n= 32  off +0.000: MAE 0.0070 bias -0.0057  | median-optimal offset -0.0045  sources {"O'Sullivan 1970": np.int64(32)}
+
+H2   stored    n= 28  off +0.000: MAE 0.0077 bias -0.0012  | median-optimal offset -0.0031  sources {'Chahab 2023': np.int64(28)}
+H2   salt-free n= 28  off +0.000: MAE 0.0077 bias -0.0012  | median-optimal offset -0.0031  sources {'Chahab 2023': np.int64(28)}
+
+H2S V1 Track-1 MARE % by offset, Koschel/Suleimenov basis: molecular (as stored file) | salt-free (no conversion)
+  +0.019:  12.44 |  12.75    (Xia only 14.43, non-Xia 7.56 | 8.63)
+  +0.015:  10.77 |  11.17    (Xia only 11.89, non-Xia 8.03 | 9.40)
+  +0.012:  10.04 |  10.48    (Xia only 10.66, non-Xia 8.52 | 10.06)
+  +0.010:   9.86 |  10.36    (Xia only 10.26, non-Xia 8.90 | 10.60)
+  +0.008:   9.95 |  10.50    (Xia only 10.22, non-Xia 9.29 | 11.19)
+  +0.005:  10.42 |  11.05    (Xia only 10.62, non-Xia 9.92 | 12.09)
+  +0.000:  13.06 |  13.83    (Xia only 13.77, non-Xia 11.32 | 13.99)

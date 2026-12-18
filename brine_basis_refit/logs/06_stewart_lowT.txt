@@ -1,0 +1,39 @@
+1. CO2 brine MARE %, salt-free basis (V1.1 = V1 and V2.1 = V2 for CO2)
+subset                          n    V0_T2  SW92_P0  SW92_P1     V1_1     V2_1  SP_ship  SP_corr
+All                           109    16.96    20.42    18.82    16.76    17.50     9.34     8.14
+NaCl-type (Yan, Ahmadi)        55     6.60    19.19    18.44     6.17     6.88     6.39     4.06
+Truche 2016 (model output)      2    38.32    74.16     3.47     9.40     9.44     5.79     5.51
+Stewart 1970 (sea water)       52    27.09    19.65    19.82    28.25    29.03    12.60    12.57
+
+2. Freshwater CO2, T <= 303.15 K: median bias % by pressure band (bar)
+             n    V0    V1  SW92
+band                            
+(0, 5]      65  -3.4  -5.2 -26.1
+(5, 15]      2   0.3   0.5 -20.4
+(15, 30]     7   5.8   6.1 -16.9
+(30, 50]     8  10.4  10.8 -14.1
+(50, 80]     6  20.1  20.5  -8.0
+(80, 1000]   5  18.0  18.2 -10.3
+   sources: Verdet 1855 21, Zel'venskii 1937 14, de Khanikof 1867 11, Bohr 1899 9, Findlay 1910 7, Findlay 1913 6, Hou 2012 6, Kunerth 1922 6, Ahmadi 2018 5, Bunsen 1855 5, Wiebe&Gaddy 1940 3
+
+3. Stewart 1970 by salinity block (Sal_m, total formula units) and T: V1 and corrected SP error % at the
+   lowest and highest pressure; ks implied by the data against V1 freshwater, and the published ks model
+                 n      P  V1_lowP  V1_highP  ks_data  ks_model  SPc_lowP  SPc_highP
+m        T_K                                                                        
+0.549038 273.15  7   1-34   14.278    88.941    0.399     0.132    -7.155     12.400
+         278.15  6   1-38   10.509    70.020    0.328     0.128    -3.627      9.822
+         283.15  6   1-38    3.894    55.179    0.278     0.125    -3.836     12.881
+         285.55  6   1-46    4.610    59.226    0.267     0.123    -0.725     17.615
+         288.15  6   1-46    6.060    58.178    0.267     0.121     3.160     22.629
+         298.15  6   1-46    6.606    56.407    0.252     0.117    11.655     39.364
+1.773563 273.15  3  10-34    0.990    34.152    0.142     0.119   -21.343    -10.161
+         285.55  3  10-46   -3.670    28.701    0.114     0.112   -10.812      2.882
+         298.15  3  10-46   -5.206    23.336    0.102     0.107    -2.371     15.276
+3.201734 273.15  3  10-34  -31.572   -15.270    0.080     0.108   -42.732    -35.437
+         285.55  3  10-46  -27.369    -7.650    0.065     0.103   -29.945    -19.906
+
+4. Salinity definition (multi-salt brines), effect on a Sechenov prediction with ks = 0.11 kg/mol
+   Stewart sea water, formula units 0.549 -> ionic strength ~0.71 x factor 0.960
+   Stewart sea water, formula units 0.549 -> NaCl alone 0.470     x factor 1.020
+   Ahmadi, formula units 1.412 -> ionic strength 1.578            x factor 0.959
+   Ahmadi, formula units 1.412 -> NaCl alone 1.304                x factor 1.028

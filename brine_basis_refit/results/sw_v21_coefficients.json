@@ -1,0 +1,291 @@
+{
+  "vintage": "V2.1",
+  "eos": "SRK (Soave 1972 m(omega) for gases; Omega_a 0.42748, Omega_b 0.08664)",
+  "water_alpha": {
+    "form": "sqrt(alpha)=1+c1[1-Tr(1-cs m^ns)]+c2(Tr^-3-1), Tr=T/647.3",
+    "c1": 0.5343970701156981,
+    "c2": 0.0017971985402759811,
+    "cs": 0.009211167778736566,
+    "ns": 1.1,
+    "mare_psat_10_340C_pct": 0.3643683235734471,
+    "mare_psat_10_200C_pct": 0.30309170511685984
+  },
+  "kij_aq": {
+    "CO2": {
+      "form": "cubic",
+      "Tc": null,
+      "coef": [
+        -1.4838261835976168,
+        0.008837488289357553,
+        -1.886344145530473e-05,
+        1.4798602278160368e-08
+      ],
+      "n": 606,
+      "mae_kij": 0.009956684818343806,
+      "max_abs_res": 0.17098044139935814,
+      "T_range_K": [
+        273.15,
+        473.15
+      ],
+      "n_dropped_unconverged": 5
+    },
+    "H2S": {
+      "form": "exp",
+      "Tc": null,
+      "coef": [
+        -77.8264939805754,
+        120759.3465089867,
+        -7211.378600791968,
+        0.23262017172478813
+      ],
+      "n": 405,
+      "mae_kij": 0.007435457832865009,
+      "max_abs_res": 0.21118841844062275,
+      "T_range_K": [
+        293.95,
+        473.15
+      ],
+      "n_dropped_unconverged": 0
+    },
+    "CH4": {
+      "form": "rational",
+      "Tc": 190.6,
+      "coef": [
+        -2.2813933948344207,
+        1.0964782444368828,
+        0.6485324326489228
+      ],
+      "n": 115,
+      "mae_kij": 0.009305800080463587,
+      "max_abs_res": 0.437846475049522,
+      "T_range_K": [
+        298.15,
+        444.26
+      ],
+      "n_dropped_unconverged": 0
+    },
+    "N2": {
+      "form": "linear",
+      "Tc": null,
+      "coef": [
+        -1.749522472570928,
+        0.0032816328669980845
+      ],
+      "n": 127,
+      "mae_kij": 0.013154795203565573,
+      "max_abs_res": 0.06368714915078438,
+      "T_range_K": [
+        298.15,
+        473.15
+      ],
+      "n_dropped_unconverged": 0
+    },
+    "H2": {
+      "form": "rational",
+      "Tc": 33.145,
+      "coef": [
+        -18.5209812739799,
+        2.464999927528539,
+        0.4146018899575892
+      ],
+      "n": 154,
+      "mae_kij": 0.0486316188025303,
+      "max_abs_res": 0.3831544136840531,
+      "T_range_K": [
+        273.15,
+        452.6
+      ],
+      "n_dropped_unconverged": 0
+    },
+    "C2H6": {
+      "form": "rational",
+      "Tc": 305.4,
+      "coef": [
+        -1.2899619323793687,
+        0.25349348564884494,
+        1.3618777949252832
+      ],
+      "n": 95,
+      "mae_kij": 0.0066205505067716865,
+      "max_abs_res": 0.06053761768521797,
+      "T_range_K": [
+        275.44,
+        473.15
+      ],
+      "n_dropped_unconverged": 0
+    },
+    "C3H8": {
+      "form": "rational",
+      "Tc": 369.8,
+      "coef": [
+        -1.1630073573797248,
+        0.5391078292665933,
+        1.424251846259043
+      ],
+      "n": 59,
+      "mae_kij": 0.0017219778914515553,
+      "max_abs_res": 0.024238025799867946,
+      "T_range_K": [
+        278.87,
+        422.04
+      ],
+      "n_dropped_unconverged": 0
+    },
+    "He": {
+      "form": "rational",
+      "Tc": 5.1953,
+      "coef": [
+        -79.29709920829826,
+        2.8761130369107857,
+        0.3468485391518426
+      ],
+      "n": 130,
+      "mae_kij": 0.019663126240542568,
+      "max_abs_res": 0.1752643695154833,
+      "T_range_K": [
+        293.15,
+        435.93
+      ],
+      "n_dropped_unconverged": 0
+    }
+  },
+  "kij_na": {
+    "CO2": 0.1896,
+    "H2S": 0.161,
+    "CH4": 0.485,
+    "N2": 0.4778,
+    "H2": 0.468,
+    "C2H6": 0.492,
+    "C3H8": 0.579,
+    "He": 0.468,
+    "nC4H10": 0.53,
+    "iC4H10": 0.529,
+    "iC5H12": 0.522,
+    "nC5H12": 0.522,
+    "nC6H14": 0.524,
+    "nC7H16": 0.525,
+    "nC8H18": 0.525,
+    "nC10H22": 0.526
+  },
+  "hc_general": {
+    "form": "kij_AQ = (a0 + a1 w^-0.1) + (a2 + a3 w) Tr + (a4 + a5 w) Tr^2, cs = 0; salinity: see embedded nC4H10",
+    "a": [
+      1.1973347724176024,
+      -1.7513939136098626,
+      0.9638547628988344,
+      0.7465621949313235,
+      -0.1156858690903209,
+      -0.8702660848453116
+    ],
+    "basis": "model transfer from S&W 1992 Eq. 12 on PR, procedure 1",
+    "n_grid": 407,
+    "kij_na": {
+      "CH4": 0.485,
+      "C2H6": 0.492,
+      "C3H8": 0.579,
+      "iC4H10": 0.529,
+      "nC4H10": 0.53,
+      "iC5H12": 0.522,
+      "nC5H12": 0.522,
+      "nC6H14": 0.524,
+      "nC7H16": 0.525,
+      "nC8H18": 0.525,
+      "nC10H22": 0.526
+    }
+  },
+  "change": "V2.1 (19 December 2026): embedded N2 Delta-kij refitted to the corrected N2 Sechenov target, S&W Eq. 8 + 0.007 kg/mol (was + 0.02, tuned on brine data stored on a molecular mole-fraction basis). All other coefficients unchanged from V2. brine_basis_refit/README.md in github.com/mwburgoyne/SW_Framework_Refresh.",
+  "embedded": {
+    "CO2": {
+      "Tc": 304.2,
+      "form": "quadratic",
+      "coef": [
+        0.04382932730782922,
+        -0.08623286892653678,
+        0.054976707226678564,
+        0.007380228403279796,
+        -0.007984367272971676
+      ]
+    },
+    "H2S": {
+      "Tc": 373.2,
+      "form": "linear",
+      "coef": [
+        0.04964592036389727,
+        -0.09641997309782281,
+        0.052586084060424726
+      ]
+    },
+    "CH4": {
+      "Tc": 190.6,
+      "form": "linear",
+      "coef": [
+        0.15031555057125073,
+        -0.15222295585995396,
+        0.04656582169184159
+      ]
+    },
+    "N2": {
+      "Tc": 126.1,
+      "form": "linear",
+      "coef": [
+        0.2634220084063529,
+        -0.1823523018188578,
+        0.03709307293141573
+      ]
+    },
+    "H2": {
+      "Tc": 33.145,
+      "form": "linear",
+      "coef": [
+        0.5225991748862481,
+        -0.09156061719610993,
+        0.00453887697518544
+      ]
+    },
+    "C2H6": {
+      "Tc": 305.4,
+      "form": "linear",
+      "coef": [
+        0.08400238689220237,
+        -0.13479461891346028,
+        0.06851104128969712
+      ]
+    },
+    "C3H8": {
+      "Tc": 369.8,
+      "form": "linear",
+      "coef": [
+        0.062123770760848226,
+        -0.12011103670255995,
+        0.07487534506147386
+      ]
+    },
+    "nC4H10": {
+      "Tc": 425.2,
+      "form": "linear",
+      "coef": [
+        0.0486911158874196,
+        -0.10792130194407584,
+        0.07849236257920325
+      ]
+    },
+    "He": {
+      "Tc": 5.1953,
+      "form": "linear",
+      "coef": [
+        0.513557980156532,
+        -0.013676637696738013,
+        0.00010099700778952769
+      ]
+    }
+  },
+  "procedure": "procedure 1: one equilibrium; aqueous phase kij_AQ (+ embedded Delta-kij), non-aqueous phase kij_NA",
+  "component_properties": "S&W 1992 Table 3 (H2, He: NIST); water Tc 647.3 K, Pc 221.2 bar, omega 0.3434",
+  "sechenov_targets": {
+    "CO2": "Dubessy 2005 - 0.011",
+    "H2S": "Akinfiev 2016 + 0.019",
+    "N2": "S&W Eq. 8 + 0.007",
+    "others": "S&W Eq. 8"
+  },
+  "salinity_basis": "x_gas is the salt-free aqueous mole fraction, n_gas/(n_gas + n_H2O). m is NaCl molality, mol per kg water. Delta-kij replaces any separate Sechenov factor: do not apply both. To compare with data or models on a molecular basis (salt counted once) or ionic basis (Na+ and Cl- counted), convert first: m_gas = x(55.508 + nu m)/(1 - x) with nu = 1 or 2, then x_saltfree = m_gas/(m_gas + 55.508)."
+}

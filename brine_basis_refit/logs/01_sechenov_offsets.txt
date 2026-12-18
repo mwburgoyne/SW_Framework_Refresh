@@ -1,0 +1,41 @@
+Sechenov offset re-decision (explicit Sechenov, Track-1 form). MARE % on brine points.
+opt = offset minimising MARE on that basis; published offsets: {'CO2': -0.011, 'H2S': 0.019, 'N2': 0.02, 'CH4': 0.0, 'H2': 0.0}
+
+gas     n model basis     MARE@pub     opt MARE@opt  MARE@0
+CO2   109 V1    stored       17.25  -0.016    17.06   18.73
+CO2   109 V1    saltfree     16.90  -0.016    16.59   18.61
+CO2   109 V0    stored       17.22  -0.021    16.46   19.19
+CO2   109 V0    saltfree     17.02  -0.023    15.97   19.03
+      Ahmadi 2018            n= 19  V1 salt-free: MARE@pub  8.01  bias@pub  +0.10  MARE@0  8.22
+      Stewart 1970           n= 52  V1 salt-free: MARE@pub 25.64  bias@pub +20.31  MARE@0 25.14
+      Truche 2015            n=  2  V1 salt-free: MARE@pub 16.00  bias@pub -16.00  MARE@0 18.93
+      Yan 2011               n= 36  V1 salt-free: MARE@pub  9.02  bias@pub  -7.66  MARE@0 14.65
+
+H2S   100 V1    stored       10.04  +0.017     9.86   19.00
+H2S   100 V1    saltfree     12.44  +0.010     9.86   13.06
+H2S   100 V0    stored       14.57  +0.019    14.57   25.87
+H2S   100 V0    saltfree     16.26  +0.012    14.53   19.17
+      Koschel 2013           n= 20  V1 salt-free: MARE@pub  9.28  bias@pub  -2.06  MARE@0 11.31
+      Suleimenov 1994        n=  9  V1 salt-free: MARE@pub  3.74  bias@pub  +3.41  MARE@0 11.33
+      Xia 2000               n= 71  V1 salt-free: MARE@pub 14.43  bias@pub -13.13  MARE@0 13.77
+
+N2     45 V1    stored        4.13  +0.014     3.34    7.84
+N2     45 V1    saltfree      6.67  +0.007     3.33    4.37
+N2     45 V0    stored        5.58  +0.009     3.00    5.42
+N2     45 V0    saltfree      8.29  +0.001     3.01    3.06
+      O'Sullivan 1966        n= 12  V1 salt-free: MARE@pub  3.95  bias@pub  -3.95  MARE@0  1.05
+      O'Sullivan 1970        n= 33  V1 salt-free: MARE@pub  7.66  bias@pub  -5.29  MARE@0  5.58
+
+CH4    32 V1    stored        6.70  +0.005     6.29    6.70
+CH4    32 V1    saltfree      6.52  -0.003     6.29    6.52
+CH4    32 V0    stored        5.05  +0.004     4.95    5.05
+CH4    32 V0    saltfree      5.22  -0.004     4.95    5.22
+      O'Sullivan 1970        n= 32  V1 salt-free: MARE@pub  6.52  bias@pub  -0.40  MARE@0  6.52
+
+H2     47 V1    stored        5.84  -0.007     4.92    5.84
+H2     47 V1    saltfree      5.84  -0.007     4.92    5.84
+H2     47 V0    stored        5.21  -0.008     4.09    5.21
+H2     47 V0    saltfree      5.21  -0.008     4.09    5.21
+      Chahab 2023            n= 37  V1 salt-free: MARE@pub  4.87  bias@pub  -2.11  MARE@0  4.87
+      Torín-Ollarves 2021    n= 10  V1 salt-free: MARE@pub  9.43  bias@pub  -5.84  MARE@0  9.43
+

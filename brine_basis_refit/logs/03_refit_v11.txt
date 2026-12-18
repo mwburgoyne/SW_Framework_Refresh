@@ -1,0 +1,6 @@
+V1.1 embedded N2 Delta-kij (procedure 1), Sechenov target S&W Eq. 8 + 0.007
+
+basis A: V1 coef ['0.219484', '-0.1486', '0.0306167'] (MAE vs target 1.04%)
+         V1.1 coef ['0.216303', '-0.146352', '0.0294886'] (MAE vs target 0.99%, max 3.94%, n_brine 192)
+basis B: V1 coef ['0.214028', '-0.144316', '0.0297785'] (MAE vs target 0.98%)
+         V1.1 coef ['0.210864', '-0.142082', '0.028653'] (MAE vs target 0.94%, max 3.43%, n_brine 192)

@@ -1,0 +1,243 @@
+{
+ "vintage": "V1.1",
+ "change": "V1.1 (19 December 2026): embedded N2 Delta-kij refitted to the corrected N2 Sechenov target, S&W Eq. 8 + 0.007 kg/mol (was + 0.02, tuned on brine data stored on a molecular mole-fraction basis). All other coefficients unchanged from V1 (November 2026). brine_basis_refit/README.md in github.com/mwburgoyne/SW_Framework_Refresh.",
+ "basis": "Procedure 1 (S&W 1992 Eqs 10a/10b): one equilibrium, kij_AQ in the aqueous phase, kij_NA in the non-aqueous phase. PR79, S&W water alpha (Eq 9, NaCl molality, both phases). Component properties S&W Table 3; H2 NIST (33.145 K, 12.964 bar, -0.219); He NIST (5.1953 K, 2.28323 bar, -0.38354).",
+ "kij_AQ_forms": {
+  "cubic": "c0 + c1*T + c2*T^2 + c3*T^3 (T in K)",
+  "exp": "a/T + b*exp(c/T) + d (T in K)",
+  "linear": "a + b*T (T in K)",
+  "rational": "(A + Tr)/(B + C*Tr), Tr = T/Tc"
+ },
+ "kij_AQ": {
+  "CO2": {
+   "form": "cubic",
+   "Tc_K": null,
+   "coef": [
+    -1.5502105835458762,
+    0.009322719516912797,
+    -1.977702057788579e-05,
+    1.527732067553674e-08
+   ],
+   "n": 606,
+   "mae_kij": 0.00874,
+   "T_fit_C": [
+    0.0,
+    200.0
+   ]
+  },
+  "H2S": {
+   "form": "exp",
+   "Tc_K": null,
+   "coef": [
+    -82.78098013402487,
+    1739490.5143550164,
+    -8585.063329478664,
+    0.2518306228082515
+   ],
+   "n": 405,
+   "mae_kij": 0.00697,
+   "T_fit_C": [
+    20.8,
+    200.0
+   ]
+  },
+  "CH4": {
+   "form": "rational",
+   "Tc_K": 190.6,
+   "coef": [
+    -2.1976782374118784,
+    0.7150153669761119,
+    0.8945029639230546
+   ],
+   "n": 115,
+   "mae_kij": 0.00763,
+   "T_fit_C": [
+    25.0,
+    171.1
+   ]
+  },
+  "N2": {
+   "form": "linear",
+   "Tc_K": null,
+   "coef": [
+    -1.6210963967981318,
+    0.003295272503921554
+   ],
+   "n": 127,
+   "mae_kij": 0.01037,
+   "T_fit_C": [
+    25.0,
+    200.0
+   ]
+  },
+  "H2": {
+   "form": "rational",
+   "Tc_K": 33.145,
+   "coef": [
+    -16.019825767516267,
+    0.7312362834651882,
+    0.6813619680172914
+   ],
+   "n": 154,
+   "mae_kij": 0.03504,
+   "T_fit_C": [
+    0.0,
+    179.5
+   ]
+  },
+  "C2H6": {
+   "form": "rational",
+   "Tc_K": 305.4,
+   "coef": [
+    -1.271347888293827,
+    -0.02927136624699385,
+    1.6371834535180028
+   ],
+   "n": 95,
+   "mae_kij": 0.00633,
+   "T_fit_C": [
+    2.3,
+    200.0
+   ]
+  },
+  "C3H8": {
+   "form": "rational",
+   "Tc_K": 369.8,
+   "coef": [
+    -1.1567778736282177,
+    0.2089459674695665,
+    1.81066287107836
+   ],
+   "n": 59,
+   "mae_kij": 0.00148,
+   "T_fit_C": [
+    5.7,
+    148.9
+   ]
+  },
+  "He": {
+   "form": "rational",
+   "Tc_K": 5.1953,
+   "coef": [
+    -71.61550493445799,
+    -0.1644070191372901,
+    0.5017371389503704
+   ],
+   "n": 130,
+   "mae_kij": 0.01836,
+   "T_fit_C": [
+    20.0,
+    162.8
+   ]
+  }
+ },
+ "kij_AQ_heavier": "iC4 and heavier: S&W 1992 Eqs 11-12 (errata constants)",
+ "kij_NA": {
+  "CO2": 0.1896,
+  "H2S": 0.161,
+  "CH4": 0.485,
+  "N2": 0.4778,
+  "H2": 0.468,
+  "C2H6": 0.492,
+  "C3H8": 0.5525,
+  "He": 0.468,
+  "nC4H10": 0.5091,
+  "C5plus": 0.5,
+  "note_He": "He 0.468 is an H2 surrogate (no He water-content data)"
+ },
+ "embedded_delta_kij": {
+  "form": "(a0 + a1*Tr + a2*Tr^2)*m [+ (b0 + b1*Tr)*m^2 for CO2], m = NaCl molality, added to freshwater kij_AQ; S&W brine water alpha applied",
+  "params": {
+   "CO2": {
+    "Tc_K": 304.2,
+    "coef": [
+     0.0408481264767325,
+     -0.07898609940571702,
+     0.050275716341630625,
+     0.006766107309550113,
+     -0.007355686498441823
+    ],
+    "form": "quadratic"
+   },
+   "H2S": {
+    "Tc_K": 373.2,
+    "coef": [
+     0.04743797774228006,
+     -0.09161393978798885,
+     0.049823955842864476
+    ],
+    "form": "linear"
+   },
+   "CH4": {
+    "Tc_K": 190.6,
+    "coef": [
+     0.1343908999845734,
+     -0.13425828898747677,
+     0.040842761446578946
+    ],
+    "form": "linear"
+   },
+   "N2": {
+    "Tc_K": 126.1,
+    "coef": [
+     0.2163030609293325,
+     -0.1463516119186371,
+     0.029488645422283494
+    ],
+    "form": "linear"
+   },
+   "H2": {
+    "Tc_K": 33.145,
+    "coef": [
+     0.37671225100706046,
+     -0.06473044235781623,
+     0.0031554140401859033
+    ],
+    "form": "linear"
+   },
+   "C2H6": {
+    "Tc_K": 305.4,
+    "coef": [
+     0.07776955167556454,
+     -0.12336029130715784,
+     0.06258661601243726
+    ],
+    "form": "linear"
+   },
+   "C3H8": {
+    "Tc_K": 369.8,
+    "coef": [
+     0.05805669163435654,
+     -0.11105470117150809,
+     0.0692266175055278
+    ],
+    "form": "linear"
+   },
+   "nC4H10": {
+    "Tc_K": 425.2,
+    "coef": [
+     0.04564160593297639,
+     -0.10008931089682649,
+     0.07292670218334689
+    ],
+    "form": "linear"
+   },
+   "He": {
+    "Tc_K": 5.1953,
+    "coef": [
+     0.36301971362904206,
+     -0.009639364760477095,
+     7.093021514306463e-05
+    ],
+    "form": "linear"
+   }
+  }
+ },
+ "sechenov_targets": {
+  "CO2": "Dubessy 2005 - 0.011",
+  "H2S": "Akinfiev 2016 + 0.019",
+  "N2": "S&W Eq. 8 + 0.007",
+  "others": "S&W Eq. 8"
+ },
+ "salinity_basis": "x_gas is the salt-free aqueous mole fraction, n_gas/(n_gas + n_H2O). m is NaCl molality, mol per kg water. Delta-kij replaces any separate Sechenov factor: do not apply both. To compare with data or models on a molecular basis (salt counted once) or ionic basis (Na+ and Cl- counted), convert first: m_gas = x(55.508 + nu m)/(1 - x) with nu = 1 or 2, then x_saltfree = m_gas/(m_gas + 55.508)."
+}
