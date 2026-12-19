@@ -1,12 +1,12 @@
 # Søreide-Whitson Framework Refresh
 
-Code and data supporting a refresh of the Søreide-Whitson (S&W, 1992) Peng-Robinson framework for gas-water-brine phase equilibria: updated binary interaction parameter (BIP) correlations for eight gases (CO₂, H₂S, CH₄, N₂, H₂, C₂H₆, C₃H₈, nC₄H₁₀), developed from approximately 2,000 pointwise-regressed BIP values, including extension of the framework to hydrogen for underground storage. The correlations retain the original S&W water alpha function and are drop-in compatible with existing simulator implementations: only the BIP correlation coefficients need updating.
+Code and data supporting a refresh of the Søreide-Whitson (S&W, 1992) Peng-Robinson framework for gas-water-brine phase equilibria, with a post-publication Soave-Redlich-Kwong version: updated binary interaction parameter (BIP) correlations for eight gases (CO₂, H₂S, CH₄, N₂, H₂, C₂H₆, C₃H₈, nC₄H₁₀), developed from approximately 2,000 pointwise-regressed BIP values, including extension of the framework to hydrogen for underground storage. The correlations retain the original S&W water alpha function and are drop-in compatible with existing simulator implementations: only the BIP correlation coefficients need updating.
 
-> **Coefficients updated November 2026.** The tables below are the current recommendation: the paper's correlations refitted on the coupled S&W equilibrium, in which each phase carries its own BIP set (Whitson & Brulé 2000, §9.3). An updated manuscript on this basis, not peer reviewed, is here: **[refit paper draft (PDF)](procedure1_refit/manuscript_REFIT/sw_framework_refresh_REFIT_draft.pdf)**; its Section 3 sets out the equilibrium procedures in use and why this one is adopted. The paper regressed its aqueous BIPs with the vapour treated as dry gas, so its printed $k_{ij}^{\mathrm{AQ}}$ and embedded salinity coefficients differ from these; they are kept in [PUBLISHED_COEFFICIENTS.md](PUBLISHED_COEFFICIENTS.md) for anyone checking the paper, and [ERRATA](ERRATA.md) item 5 explains the change. Non-aqueous BIPs and component properties are as published. pyResToolbox 3.10 and later implement these coefficients.
+> **Coefficients updated November 2026.** The tables below are the current recommendation: the paper's correlations refitted on the coupled S&W equilibrium, in which each phase carries its own BIP set (Whitson & Brulé 2000, §9.3). An updated manuscript on this basis, not peer reviewed, is here: **[refit paper draft (PDF)](procedure1_refit/manuscript_REFIT/sw_framework_refresh_REFIT_draft.pdf)**; its Section 3 sets out the equilibrium procedures in use and why this one is adopted. The paper regressed its aqueous BIPs with the vapour treated as dry gas, so its printed $k_{ij}^{\mathrm{AQ}}$ and embedded salinity coefficients differ from these; they are kept in [PUBLISHED_COEFFICIENTS.md](PUBLISHED_COEFFICIENTS.md) for anyone checking the paper, and [ERRATA](ERRATA.md) item 5 explains the change. Non-aqueous BIPs and component properties are as published. pyResToolbox 3.10 implements the November 2026 set (V1), whose N2 embedded salinity coefficients predate the December addendum below.
 
 > **Addendum, December 2026 (set V1.1).** Part of the brine data behind the paper were stored as molecular mole fractions (salt counted once) and compared with the salt-free mole fraction every S&W calculation returns. Corrected, the N2 Sechenov offset is +0.007, not +0.02, and the N2 embedded salinity coefficients below are refitted; nothing else changes. [ERRATA](ERRATA.md) item 7 lists what moves in the paper, [`brine_basis_refit/`](brine_basis_refit/README.md) holds the record, and [Salinity: mole-fraction basis and units](#salinity-mole-fraction-basis-and-units) sets out how to handle salinity consistently. Version history: [VINTAGES.md](VINTAGES.md).
 
-> **SRK version (set V2.1).** The framework is also refitted on the Soave-Redlich-Kwong EOS, for simulators and PVT programs built on SRK: water alpha in the S&W form with SRK coefficients, aqueous and non-aqueous BIPs for the same gases and He, a generalised hydrocarbon BIP for C4+, and embedded salinity corrections, on the same coupled procedure, data and Sechenov targets as V1.1. Freshwater MAREs are within 0.7 points of the Peng-Robinson set for every gas except He, which improves by 1.7 points. The Peng-Robinson coefficients must not be used in SRK (they bias CH4, N2, H2 and He solubility low by 26-62%). Details, limits and implementation notes: [SRK technical note (PDF)](brine_basis_refit/srk_note_v21/sw_srk_technical_note_v21.pdf); coefficients [`sw_v21_coefficients.json`](brine_basis_refit/results/sw_v21_coefficients.json), check values [`check_values_v21.csv`](brine_basis_refit/results/check_values_v21.csv). The SRK solver and fitting scripts are not in this repository.
+> **SRK version (set V2.1).** The framework is also refitted on the Soave-Redlich-Kwong EOS, with its own water alpha coefficients, for simulators and PVT programs built on SRK. Freshwater MAREs are within 0.7 points of the Peng-Robinson set for every gas except He, which improves by 1.7 points. The coefficients are in [SRK coefficients (set V2.1)](#srk-coefficients-set-v21) below, with the [SRK technical note (PDF)](brine_basis_refit/srk_note_v21/sw_srk_technical_note_v21.pdf).
 
 The work is described in **Refreshed Søreide-Whitson framework for gas solubility in water and brine with extension to hydrogen** (Burgoyne & Nielsen, 2026, *Fluid Phase Equilibria*, 114824, [doi:10.1016/j.fluid.2026.114824](https://doi.org/10.1016/j.fluid.2026.114824)), referred to below as the paper. This README gives the recommended relationships; derivations, data treatment and validation detail are in the paper, and the refit is documented in the [refit paper draft](procedure1_refit/manuscript_REFIT/sw_framework_refresh_REFIT_draft.pdf).
 
@@ -161,6 +161,56 @@ Freshwater solubility MARE (%), bias in brackets: published coefficients in the 
 | C₃H₈ | 59 | 5.0 (+1.4) | 4.8 (−1.2) | 8.9 (+4.8) | **3.4** (+1.2) |
 
 H₂ is the one gas where the refit scores worse than the published solve (11.3% vs 10.2%), all of it at 100-200 °C where the data are sparse. The paper's S&W column (23.0, 51.3, 5.8% for CO₂, H₂S, CH₄) scored S&W's coefficients in the dry-vapour solve, which penalised them (ERRATA item 5).
+
+## SRK coefficients (set V2.1)
+
+The same framework refitted on the Soave-Redlich-Kwong EOS ($\Omega_a$ 0.42748, $\Omega_b$ 0.08664, Soave's 1972 $m(\omega)$ for the gases) with the coupled procedure, component properties, data, functional forms, L1 routine and Sechenov targets of the Peng-Robinson set above. Post-publication, not peer reviewed. Use these together and only in SRK: the Peng-Robinson coefficients in SRK bias CH₄, N₂, H₂ and He solubility low by 26-62%. Derivation, validation and implementation notes: [SRK technical note (PDF)](brine_basis_refit/srk_note_v21/sw_srk_technical_note_v21.pdf). Full precision: [`sw_v21_coefficients.json`](brine_basis_refit/results/sw_v21_coefficients.json); check values: [`check_values_v21.csv`](brine_basis_refit/results/check_values_v21.csv). The SRK solver and fitting scripts are not in this repository.
+
+**Water alpha**, the S&W form with SRK coefficients ($T_r = T/647.3$ K, $c_{\mathrm{sw}}$ NaCl molality); vapour-pressure MARE 0.30% at 10-200 °C (S&W's PR alpha 1.87%):
+
+$$\sqrt{\alpha_{\mathrm{H_2O}}} = 1 + 0.5343970701\left[1 - T_r\left(1 - 0.0092111678\, c_{\mathrm{sw}}^{1.1}\right)\right] + 0.0017971985\left(T_r^{-3} - 1\right)$$
+
+**Aqueous-phase BIPs, $k_{ij}^{\mathrm{AQ}}(T)$**, freshwater (T ≤ 200 °C), forms and $T$, $T_r$ as in the Peng-Robinson table. MARE (bias) on solubility over the same points; the PR column repeats the recommended Peng-Robinson set for comparison.
+
+| Gas | Form | Coefficients | n | MAE($k_{ij}$) | MARE (%) SRK | MARE (%) PR |
+|---|---|---|---|---|---|---|
+| CO₂ | $c_0 + c_1T + c_2T^2 + c_3T^3$ | $c_0 = -1.4838261836$, $c_1 = 0.0088374882894$, $c_2 = -1.8863441455\times10^{-5}$, $c_3 = 1.4798602278\times10^{-8}$ | 606 | 0.0100 | 13.1 (+4.2) | 12.4 (+4.8) |
+| H₂S | $a/T + b e^{c/T} + d$ | $a = -77.826493981$, $b = 120759.34651$, $c = -7211.3786008$, $d = 0.23262017172$ | 405 | 0.0074 | 32.3 (+26.1) | 31.9 (+25.7) |
+| CH₄ | $(A + T_r)/(B + C T_r)$, $T_c$ 190.6 K | $A = -2.2813933948$, $B = 1.0964782444$, $C = 0.64853243265$ | 115 | 0.0093 | 4.5 (−0.9) | 3.9 (−0.7) |
+| N₂ | $a + bT$ | $a = -1.7495224726$, $b = 0.003281632867$ | 127 | 0.0132 | 5.8 (+1.5) | 5.3 (+1.2) |
+| H₂ | $(A + T_r)/(B + C T_r)$, $T_c$ 33.145 K | $A = -18.520981274$, $B = 2.4649999275$, $C = 0.41460188996$ | 154 | 0.0486 | 11.0 (+2.2) | 11.3 (+2.3) |
+| C₂H₆ | $(A + T_r)/(B + C T_r)$, $T_c$ 305.4 K | $A = -1.2899619324$, $B = 0.25349348565$, $C = 1.3618777949$ | 95 | 0.0066 | 8.4 (+0.9) | 8.4 (+0.8) |
+| C₃H₈ | $(A + T_r)/(B + C T_r)$, $T_c$ 369.8 K | $A = -1.1630073574$, $B = 0.53910782927$, $C = 1.4242518463$ | 59 | 0.0017 | 3.7 (+1.4) | 3.4 (+1.2) |
+| He | $(A + T_r)/(B + C T_r)$, $T_c$ 5.1953 K | $A = -79.297099208$, $B = 2.8761130369$, $C = 0.34684853915$ | 130 | 0.0197 | 4.6 (−0.2) | 6.3 (+0.1) |
+| nC₄H₁₀ and heavier | generalised, below | | | | | |
+
+H₂S excluding the 18 flagged points (see the Peng-Robinson table): SRK 7.1%, PR 6.8%.
+
+**Generalised hydrocarbon $k_{ij}^{\mathrm{AQ}}$** for nC₄H₁₀ and heavier components and pseudo-components (S&W 1992 Eq. 12 at $c_{\mathrm{sw}} = 0$, transferred from the PR model because no data beyond C₃H₈ were regressed; $T_r = T/T_c$ and $\omega$ of the component; tested over $\omega$ 0.011-0.490):
+
+$$k_{ij}^{\mathrm{AQ}} = (1.197335 - 1.751394\,\omega^{-0.1}) + (0.963855 + 0.746562\,\omega)\,T_r + (-0.115686 - 0.870266\,\omega)\,T_r^2$$
+
+**Non-aqueous BIPs, $k_{ij}^{\mathrm{NA}}$.** As the Peng-Robinson set except C₃H₈, refitted on water-content data, and the C₄+ values, set to reproduce the PR model's water content (SRK puts 8-14% more water into C₄+ phases at equal $k_{ij}^{\mathrm{NA}}$); the C₄+ values are therefore no better than the rounded PR values they reproduce. For C₁₀+ pseudo-components 0.526 is a suggestion, not a fitted value.
+
+| CO₂ | H₂S | CH₄ | N₂ | H₂ | C₂H₆ | C₃H₈ | He | nC₄H₁₀ | iC₄H₁₀ | iC₅H₁₂ | nC₅H₁₂ | nC₆H₁₄ | nC₇H₁₆ | nC₈H₁₈ | nC₁₀H₂₂ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.1896 | 0.161 | 0.485 | 0.4778 | 0.468 | 0.492 | 0.579 | 0.468 | 0.530 | 0.529 | 0.522 | 0.522 | 0.524 | 0.525 | 0.525 | 0.526 |
+
+**Embedded salinity BIP**, same form as the Peng-Robinson set, fitted to the same Sechenov targets (N₂: S&W Eq. 8 + 0.007). nC₄H₁₀'s row applies to every C₄+ component. MAE is the solubility deviation from the targets on the fitting grid.
+
+| Gas | $T_c$ (K) | $a_0$ | $a_1$ | $a_2$ | $b_0$ | $b_1$ | MAE (%) |
+|---|---|---|---|---|---|---|---|
+| CO₂ | 304.2 | 0.0438293 | −0.0862329 | 0.0549767 | 0.00738023 | −0.00798437 | 3.00 |
+| H₂S | 373.2 | 0.0496459 | −0.09642 | 0.0525861 | --- | --- | 2.45 |
+| CH₄ | 190.6 | 0.150316 | −0.152223 | 0.0465658 | --- | --- | 1.01 |
+| N₂ | 126.1 | 0.263422 | −0.182352 | 0.0370931 | --- | --- | 1.04 |
+| H₂ | 33.145 | 0.522599 | −0.0915606 | 0.00453888 | --- | --- | 0.68 |
+| C₂H₆ | 305.4 | 0.0840024 | −0.134795 | 0.068511 | --- | --- | 1.12 |
+| C₃H₈ | 369.8 | 0.0621238 | −0.120111 | 0.0748753 | --- | --- | 1.43 |
+| nC₄H₁₀ | 425.2 | 0.0486911 | −0.107921 | 0.0784924 | --- | --- | 1.79 |
+| He | 5.1953 | 0.513558 | −0.0136766 | 0.000100997 | --- | --- | 0.58 |
+
+Brine solubility MARE on the salt-free data (V2.1 against V1.1): CO₂ 17.5 vs 16.8%, H₂S 10.1 vs 10.1%, CH₄ 6.6 vs 6.5%, N₂ 3.6 vs 3.4%, H₂ 5.8 vs 5.8%, He 12.3 vs 12.8%. The H₂ and He $k_{ij}^{\mathrm{AQ}}$ hold only with Soave's 1972 $m(\omega)$: with the Graboski-Daubert form their solubilities move by a median of 14-19% (up to 27%).
 
 ## Helium (post-publication extension)
 

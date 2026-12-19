@@ -1,7 +1,7 @@
 """Freshwater solubility validation, three models kept strictly separate:
   PUB-P0 : published dropin kij_AQ, published dry-vapour solve (engine calc_gas_solubility, as published)
   PUB-P1 : published dropin kij_AQ used in a procedure-1 calculation (what a S&W-method simulator gets)
-  SW-P1  : S&W 1992 kij_AQ and S&W kij_NA (Table 5, Eq 17 for H2S), procedure 1 (as S&W fitted)
+  SW-P1  : S&W 1992 kij_AQ and S&W kij_NA (Table 5, Eq 17 for H2S), procedure 1 (coupled)
   NEW-P1 : procedure-1 refit (results/p1_params.json), procedure 1
 Evaluation set = published 10-Validate set (H2 also drops Gillespie 1980); He = He fit set.
 Output: logs/10_fresh_report.txt, results/fresh_points_p1.csv
