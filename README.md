@@ -135,7 +135,11 @@ with $\Delta k_{ij} = (a_0 + a_1 T_r + a_2 T_r^2) \cdot m$, and for CO₂ an add
 | molecular | $m_{\mathrm{gas}}/(m_{\mathrm{gas}} + 55.508 + m)$ | O'Sullivan & Smith 1970 ("as if the salt were undissociated") |
 | ionic | $m_{\mathrm{gas}}/(m_{\mathrm{gas}} + 55.508 + 2m)$ | Spycher & Pruess 2010 (`CO2_Brine_Mixture.x` in pyResToolbox) |
 
-Convert through molality: $m_{\mathrm{gas}} = x\,(55.508 + \nu m)/(1 - x)$ with $\nu$ = 0, 1 or 2 for the basis $x$ is on, then form the other definition. At 1 mol/kg the bases differ by 1.8% (molecular) and 3.6% (ionic); at 4 mol/kg by 7.2% and 14%. Many papers report molality, which needs no basis decision.
+**Converting.** A source that counts salt in the denominator has $\nu$ = 1 (molecular) or 2 (ionic) salt species per formula unit of NaCl. Remove the salt's share and renormalise; this holds for any number of dissolved gases. With $S = \sum_j x_j$ over every dissolved gas the source reports:
+
+$$x_{\mathrm{salt}} = \frac{\nu m (1 - S)}{55.508 + \nu m}, \qquad x_{i,\mathrm{sf}} = \frac{x_i}{1 - x_{\mathrm{salt}}}, \qquad m_i = \frac{x_i (55.508 + \nu m)}{1 - S}$$
+
+For one gas, $S = x$ and this reduces to $m_{\mathrm{gas}} = x (55.508 + \nu m)/(1 - x)$. A gas left out of $S$ gives a relative error of about $x_{\mathrm{salt}}$ times its mole fraction (0.4% for $x_{\mathrm{CO_2}}$ = 0.03 omitted at 4 mol/kg, ionic). $m$ is per kg of water: convert from per kg of solution first. For mixed salts, $\nu m = \sum_k \nu_k m_k$ undoes the source's counting only; it is not an equivalent-NaCl rule (rule 5). At 1 mol/kg the bases differ by 1.8% (molecular) and 3.6% (ionic); at 4 mol/kg by 7.2% and 14%. Many papers report molality, which needs no basis decision.
 
 **Rules.**
 
